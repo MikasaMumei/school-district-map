@@ -1,0 +1,32 @@
+:root { color-scheme: light; font: 15px/1.5 system-ui, sans-serif; color: #1e3037; background: #f1f5f4; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1rem; }
+.topbar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.2rem 3vw; background: #143d3a; color: #fff; }
+.topbar p { color: #d4e7e4; font-size: .9rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 370px); gap: 1rem; margin: 1.2rem auto; width: min(94%, 1440px); align-items: start; }
+.map-panel, .panel { background: #fff; border: 1px solid #ccdad7; border-radius: .7rem; padding: 1rem; }
+.map-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
+#map { display: block; width: 100%; background: #eaf2f0; border: 1px solid #d8e4e1; border-radius: .4rem; cursor: crosshair; }
+#map.drawing { background: #f9f1df; }
+.map-label { fill: #203a44; font-size: 16px; font-weight: 650; text-anchor: middle; stroke: #f3f7f5; stroke-width: 3px; paint-order: stroke; pointer-events: none; }
+.side { display: grid; gap: .8rem; }
+.panel h2 { margin-bottom: .7rem; }
+.row { display: flex; align-items: end; gap: .55rem; }
+.grow { flex: 1; min-width: 0; }
+label { display: grid; gap: .25rem; font-size: .88rem; }
+input, textarea, select, button { font: inherit; border: 1px solid #b7cdc8; border-radius: .3rem; min-height: 2.35rem; padding: .38rem .55rem; background: #fff; color: #1e3037; }
+input, textarea, select { width: 100%; }
+textarea { resize: vertical; }
+button { white-space: nowrap; cursor: pointer; }
+button:hover, button[aria-pressed="true"] { background: #e5f3ef; }
+button.primary { background: #21685e; border-color: #21685e; color: white; }
+button.primary:hover { background: #174e46; }
+:focus-visible { outline: 2px solid #2265ac; outline-offset: 2px; }
+#editor { margin-top: .8rem; }
+#editor > * + * { margin-top: .55rem; }
+#map-note, #result, #status { font-size: .88rem; color: #385450; margin-top: .65rem; }
+#result ul { margin: .3rem 0; padding-left: 1.2rem; }
+@media (max-width: 830px) { main { grid-template-columns: 1fr; } }

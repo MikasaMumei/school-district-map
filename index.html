@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>学区地图</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>学区地图</h1><p>浏览器本地查询与维护 · 初始数据为虚构示例</p></div>
+    <div class="row"><label for="year">数据年份</label><select id="year"></select></div>
+  </header>
+  <main>
+    <section class="map-panel" aria-label="片区地图">
+      <div class="map-head"><h2>片区边界</h2><button type="button" id="fit">适配视图</button></div>
+      <svg id="map" viewBox="0 0 900 580" aria-label="片区边界示意图" role="img">
+        <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#cbdad9" stroke-width="1"/></pattern></defs>
+        <rect width="900" height="580" fill="url(#grid)"/>
+        <g id="layers"></g>
+      </svg>
+      <p id="map-note">点选图上位置，或在查询框输入经纬度。</p>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <h2>查学区</h2>
+        <form id="query" class="row">
+          <label>经度<input id="longitude" type="number" step="any" min="-180" max="180" required placeholder="0.012"></label>
+          <label>纬度<input id="latitude" type="number" step="any" min="-90" max="90" required placeholder="0.010"></label>
+          <button class="primary" type="submit">查询</button>
+        </form>
+        <div id="result" aria-live="polite"><p>示例坐标 0.012, 0.010 位于两个片区的重叠区域。</p></div>
+      </section>
+      <section class="panel">
+        <h2>编辑片区</h2>
+        <div class="row"><label class="grow">选择片区<select id="district"></select></label><button type="button" id="add">新增</button></div>
+        <form id="editor" hidden>
+          <label>片区名称<input id="name" maxlength="80" required></label>
+          <label>学校（每行一所）<textarea id="schools" rows="2" required></textarea></label>
+          <label>边界顶点（每行一组经度,纬度）<textarea id="vertices" rows="4" spellcheck="false" required></textarea></label>
+          <div class="row"><button type="button" id="draw" aria-pressed="false">在图上加点</button><button type="button" id="undo">撤销最后一点</button></div>
+          <div class="row"><button class="primary" type="submit">保存片区</button><button type="button" id="cancel">取消</button></div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>年度副本</h2>
+        <form id="copy" class="row"><label class="grow">新年份<input id="new-year" inputmode="numeric" pattern="[1-9][0-9]{3}" required placeholder="2031"></label><button type="submit">复制当前年</button></form>
+      </section>
+      <p id="status" role="status"></p>
+    </aside>
+  </main>
+</body>
+</html>
